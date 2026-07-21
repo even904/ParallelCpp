@@ -1,0 +1,10 @@
+{
+    "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+    "name": "parallelcpp",
+    "version": "0.1.0",
+    "description": "ParallelCpp - cross-platform C++ project with MSYS2 ucrt64 / vcpkg integration",
+    "dependencies": [
+        "fmt"
+    ],
+    "builtin-baseline": "3ddaad9be959816602453ecb05533f8732464ef4"
+}

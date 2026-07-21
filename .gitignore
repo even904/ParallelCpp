@@ -1,0 +1,10 @@
+# CMake 构建产物
+/build/
+/out/
+
+# clangd 缓存与索引
+/compile_commands.json
+/.cache/
+
+# vcpkg manifest 模式下本地安装目录
+/vcpkg_installed/

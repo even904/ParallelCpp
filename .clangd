@@ -1,0 +1,33 @@
+# .clangd - clangd 全局配置（编辑器无关，会被 git 跟踪）
+# ---------------------------------------------------------------------------
+# clangd 读取本仓库的 compile_commands.json 拿到每个 TU 的真实编译参数。
+# 该文件由 CMake 通过 CMAKE_EXPORT_COMPILE_COMMANDS=ON 生成在
+#   build/Debug/compile_commands.json
+# VSCode 通过 .vscode/settings.json 里的 --compile-commands-dir 指向它；
+# 其他编辑器/CLI clangd 会从源文件位置向上查找，下面用 symlink 把它
+# 放到仓库根目录，便于跨编辑器使用。
+
+CompileFlags:
+  # 移除对静态分析意义不大、可能触发误报的选项
+  Remove:
+    - -Os
+    - -O0
+    - -O1
+    - -O2
+    - -O3
+    - -g*
+    - -Wl,*
+  # 强制使用与项目相同的 C++ 标准（防止 clangd 默认推断偏差）
+  Add:
+    - -std=gnu++23
+
+# 允许 clangd 查询非标准编译器驱动 (MSYS2 ucrt64 的 gcc/g++)，
+# 用于自动获取其内置头文件搜索路径。
+# 注意：clangd 的 --query-driver 是命令行参数（编辑器侧 settings），
+#      此处 Compiler 仅作为分析阶段的驱动别名。
+# 编辑器侧 (VSCode) 在 .vscode/settings.json 中配置：
+#   --query-driver=C:/msys64/**/gcc.exe,C:/msys64/**/g++.exe,C:/msys64/**/clang.exe
+
+# 注：clang-tidy 检查集由仓库根目录的 .clang-tidy 文件权威定义，
+#     此处不再 Diagnostics.ClangTidy.Add/Remove 以避免重复与冲突。
+#     仅在 .vscode/settings.json 中保留 "--clang-tidy" 开关以启用集成。

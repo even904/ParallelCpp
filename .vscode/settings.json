@@ -1,0 +1,25 @@
+{
+    "clangd.arguments": [
+        "--query-driver=C:/msys64/**/gcc.exe,C:/msys64/**/g++.exe,C:/msys64/**/clang.exe,C:/msys64/**/clang++.exe",
+        "--log=verbose",
+        "--compile-commands-dir=${workspaceFolder}/build/pacman-debug",
+        "--background-index",
+        "--clang-tidy"
+    ],
+    "clangd.checkUpdates": false,
+    "clangd.onConfigChanged": "restart",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.autocomplete": "disabled",
+    "C_Cpp.errorSquiggles": "disabled",
+    "C_Cpp.formatting": "disabled",
+    "cmake.configureOnOpen": true,
+    "cmake.configurePreset": "pacman-debug",
+    "cmake.buildPreset": "pacman-debug",
+    "cmake.skipConfigureWhenCachePresent": false,
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    }
+}

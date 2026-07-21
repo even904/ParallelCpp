@@ -1,0 +1,72 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "_base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "pacman-debug",
+            "displayName": "pacman · ucrt64 · Debug (默认)",
+            "description": "MSYS2 ucrt64 + pacman 包，本机 Windows 推荐使用",
+            "inherits": "_base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "pacman-release",
+            "displayName": "pacman · ucrt64 · Release (高优化)",
+            "description": "Release + (-O3 -DNDEBUG)；可叠加 ENABLE_NATIVE / ENABLE_LTO",
+            "inherits": "_base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "pacman-reldbg",
+            "displayName": "pacman · ucrt64 · RelWithDebInfo",
+            "inherits": "_base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+        },
+        {
+            "name": "vcpkg-base",
+            "hidden": true,
+            "inherits": "_base",
+            "description": "通过 vcpkg manifest 拉取依赖 (跨平台/版本锁定)",
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": {
+                "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain.cmake",
+                "VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic",
+                "VCPKG_HOST_TRIPLET": "x64-mingw-dynamic"
+            },
+            "condition": {
+                "type": "notEquals",
+                "lhs": "$env{VCPKG_ROOT}",
+                "rhs": ""
+            }
+        },
+        {
+            "name": "vcpkg-debug",
+            "displayName": "vcpkg manifest · Debug",
+            "inherits": "vcpkg-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "vcpkg-release",
+            "displayName": "vcpkg manifest · Release",
+            "inherits": "vcpkg-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "pacman-debug",   "configurePreset": "pacman-debug",
+          "description": "默认按 CPU 核数并行 (Ninja 自动)" },
+        { "name": "pacman-release", "configurePreset": "pacman-release" },
+        { "name": "pacman-reldbg",  "configurePreset": "pacman-reldbg" },
+        { "name": "vcpkg-debug",    "configurePreset": "vcpkg-debug" },
+        { "name": "vcpkg-release",  "configurePreset": "vcpkg-release" }
+    ]
+}
